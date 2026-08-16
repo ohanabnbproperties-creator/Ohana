@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ohana Property Acquisitions — Turn Idle Property Into Income</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --navy:#16223F;
+    --navy-2:#22335B;
+    --brass:#B8924A;
+    --brass-light:#D9BC81;
+    --green:#3F6B54;
+    --paper:#F5F6F3;
+    --paper-2:#ECEEE9;
+    --gray:#5A6472;
+    --line:#D8DBD3;
+    --white:#FFFFFF;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--navy);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* HEADER */
+  header{
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .wordmark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.01em;
+  }
+  .wordmark span{color:var(--brass);}
+  .tagline{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gray);
+  }
+  .cta-small{
+    font-size:13px;
+    font-weight:600;
+    padding:10px 18px;
+    border:1px solid var(--navy);
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .2s, color .2s;
+  }
+  .cta-small:hover{background:var(--navy); color:var(--white);}
+
+  /* HERO */
+  .hero{
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px;
+    background:var(--green);
+    display:inline-block;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px, 5.2vw, 58px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:820px;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--brass);
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--gray);
+    max-width:560px;
+  }
+  .hero-ctas{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:var(--white);
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--navy-2);}
+  .btn-ghost{
+    padding:14px 26px;
+    border-radius:2px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid var(--line);
+    color:var(--navy);
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--navy);}
+
+  /* PATH SELECTOR — signature element */
+  .selector-section{
+    padding:64px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .selector-head{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gray);
+    margin-bottom:22px;
+  }
+  .tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border:1px solid var(--navy);
+    border-radius:2px;
+    overflow:hidden;
+    margin-bottom:0;
+  }
+  .tab{
+    background:var(--white);
+    border:none;
+    padding:22px 20px;
+    text-align:left;
+    cursor:pointer;
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:500;
+    color:var(--gray);
+    transition:background .2s, color .2s;
+    position:relative;
+  }
+  .tab:first-child{border-right:1px solid var(--navy);}
+  .tab .tab-label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    font-weight:400;
+  }
+  .tab.active{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .tab.active .tab-label{color:var(--brass-light);}
+
+  .panel{
+    background:var(--white);
+    border:1px solid var(--navy);
+    border-top:none;
+    padding:40px;
+    display:none;
+  }
+  .panel.active{display:block;}
+  .panel-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:44px;
+  }
+  .panel h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin-bottom:14px;
+  }
+  .panel p.lead{
+    color:var(--gray);
+    font-size:16px;
+    margin-bottom:26px;
+  }
+  .stat-row{
+    display:flex;
+    gap:28px;
+    margin-bottom:8px;
+  }
+  .stat{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .stat .num{
+    font-size:28px;
+    color:var(--green);
+    font-weight:500;
+    display:block;
+  }
+  .stat .label{
+    font-size:11px;
+    color:var(--gray);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .checklist{list-style:none; margin-top:8px;}
+  .checklist li{
+    padding:12px 0;
+    border-bottom:1px solid var(--paper-2);
+    display:flex;
+    gap:12px;
+    font-size:15px;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{
+    content:'—';
+    color:var(--brass);
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .checklist strong{font-weight:600;}
+
+  /* HOW IT WORKS */
+  .how{
+    padding:72px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:30px;
+    margin-bottom:44px;
+    max-width:520px;
+  }
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+  }
+  .step{
+    padding:0 28px;
+    border-left:1px solid var(--line);
+    position:relative;
+  }
+  .step:first-child{
+    padding-left:0;
+    border-left:none;
+  }
+  .step .step-mono{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--brass);
+    margin-bottom:14px;
+  }
+  .step h4{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .step p{
+    font-size:14.5px;
+    color:var(--gray);
+  }
+
+  /* CREDIBILITY */
+  .credibility{
+    padding:64px 0;
+    background:var(--navy);
+    color:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .credibility .section-title{color:var(--white);}
+  .cred-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px;
+  }
+  .cred-item{
+    border-top:1px solid rgba(255,255,255,0.2);
+    padding-top:18px;
+  }
+  .cred-item .mono-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    margin-bottom:10px;
+    display:block;
+  }
+  .cred-item p{
+    font-size:15px;
+    color:rgba(255,255,255,0.82);
+  }
+
+  /* FINAL CTA */
+  .final-cta{
+    padding:80px 0;
+    text-align:center;
+  }
+  .final-cta h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 42px);
+    max-width:640px;
+    margin:0 auto 18px;
+  }
+  .final-cta p{
+    color:var(--gray);
+    font-size:16px;
+    margin-bottom:32px;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer .foot-links{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--gray);
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  footer .foot-links a{text-decoration:none;}
+  footer .foot-links a:hover{color:var(--navy);}
+  footer .copy{
+    font-size:12.5px;
+    color:var(--gray);
+  }
+
+  @media (max-width: 760px){
+    .panel-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr; gap:28px;}
+    .step{border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:22px;}
+    .step:first-child{border-top:none; padding-top:0;}
+    .cred-grid{grid-template-columns:1fr; gap:24px;}
+    .tabs{grid-template-columns:1fr;}
+    .tab:first-child{border-right:none; border-bottom:1px solid var(--navy);}
+    .stat-row{flex-wrap:wrap;}
+    header .wrap{flex-direction:column; align-items:flex-start; gap:14px;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--brass);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="wordmark">OHANA<span>·</span>PROPERTY ACQUISITIONS</div>
+      <div class="tagline">Just BNB Program</div>
+    </div>
+    <a class="cta-small" href="#contact">Book a call</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Vacant &amp; unsold, solved</div>
+    <h1>An idle property is a <em>monthly cost.</em><br>We turn it into income.</h1>
+    <p class="hero-sub">Whether you're renting out a property or trying to sell one that's been sitting, we manage it as a professionally run short-term rental — so it starts paying you instead of costing you.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contact">Book a 30-minute call</a>
+      <a class="btn-ghost" href="#selector">See how it works for you</a>
+    </div>
+  </div>
+</section>
+
+<section class="selector-section" id="selector">
+  <div class="wrap">
+    <div class="selector-head">Choose your situation</div>
+    <div class="tabs">
+      <button class="tab active" data-panel="landlord" onclick="showPanel('landlord')">
+        <span class="tab-label">Path 1</span>
+        I have a rental property
+      </button>
+      <button class="tab" data-panel="seller" onclick="showPanel('seller')">
+        <span class="tab-label">Path 2</span>
+        My listing isn't selling
+      </button>
+    </div>
+
+    <div class="panel active" id="panel-landlord">
+      <div class="panel-grid">
+        <div>
+          <h3>Guaranteed rent, zero vacancy risk</h3>
+          <p class="lead">Lease your property directly to us and we manage it as a short-term rental — you get paid the same amount every month, whether it's booked or not.</p>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="num">10–15%</span>
+              <span class="label">above market rent</span>
+            </div>
+            <div class="stat">
+              <span class="num">12 mo</span>
+              <span class="label">minimum lease term</span>
+            </div>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Furnishing &amp; setup</strong> — handled entirely by us, no cost to you.</li>
+          <li><strong>Guest screening</strong> — every stay is ID-verified before check-in.</li>
+          <li><strong>Cleaning &amp; upkeep</strong> — professionally maintained between every stay.</li>
+          <li><strong>Insurance</strong> — full liability coverage in place for the lease term.</li>
+          <li><strong>One point of contact</strong> — us, instead of ongoing tenant turnover.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-seller">
+      <div class="panel-grid">
+        <div>
+          <h3>Stop paying to hold a home that won't sell</h3>
+          <p class="lead">Every month your listing sits unsold is another month of mortgage, taxes, and insurance with no return. We put it to work as a short-term rental — while your sale stays active.</p>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="num">$0</span>
+              <span class="label">upfront cost to you</span>
+            </div>
+            <div class="stat">
+              <span class="num">Live</span>
+              <span class="label">sale listing stays active</span>
+            </div>
+          </div>
+        </div>
+        <ul class="checklist">
+          <li><strong>Immediate income</strong> — offsets carrying costs while you wait for a buyer.</li>
+          <li><strong>Not either/or</strong> — your property can keep showing to buyers the whole time.</li>
+          <li><strong>Better showing condition</strong> — furnished and occupied often shows better than vacant.</li>
+          <li><strong>You keep ownership</strong> — sell whenever the right offer comes in.</li>
+          <li><strong>Full management</strong> — we handle setup, bookings, and guest turnover.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2 class="section-title">From first call to first payout</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-mono">01 — Evaluate</div>
+        <h4>Quick property assessment</h4>
+        <p>We confirm short-term rental eligibility for the area and walk through the numbers specific to your property.</p>
+      </div>
+      <div class="step">
+        <div class="step-mono">02 — Set up</div>
+        <h4>Furnish, photograph, list</h4>
+        <p>We handle furnishing, professional photography, and listing — no work required on your end.</p>
+      </div>
+      <div class="step">
+        <div class="step-mono">03 — Get paid</div>
+        <h4>Monthly income begins</h4>
+        <p>Guests are booked, screened, and managed by us. You receive proceeds — or guaranteed rent — every month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="credibility">
+  <div class="wrap">
+    <h2 class="section-title">Why property owners work with us</h2>
+    <div class="cred-grid">
+      <div class="cred-item">
+        <span class="mono-tag">Operations background</span>
+        <p>16+ years in corporate operations and training management, including at a national telecommunications company — the same discipline applied to how every property is run.</p>
+      </div>
+      <div class="cred-item">
+        <span class="mono-tag">Active markets</span>
+        <p>Currently managing and evaluating properties across Florida, Texas, Georgia, Tennessee, and Ohio.</p>
+      </div>
+      <div class="cred-item">
+        <span class="mono-tag">Full-service model</span>
+        <p>Furnishing, guest screening, cleaning, maintenance, and insurance are coordinated end-to-end — you stay hands-off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your property.</h2>
+    <p>A 30-minute call is enough to know if this makes sense for you.</p>
+    <a class="btn-primary" href="https://calendly.com/ohanaacquisitions-info/30min" target="_blank" rel="noopener">Book your call</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">© 2026 Ohana Property Acquisitions — Just BNB Program</div>
+    <div class="foot-links">
+      <a href="mailto:Ohana.BnBProperties@gmail.com">Ohana.BnBProperties@gmail.com</a>
+      <a href="https://calendly.com/ohanaacquisitions-info/30min" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPanel(name, updateUrl){
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.panel === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    if (updateUrl !== false){
+      const url = new URL(window.location);
+      url.searchParams.set('path', name);
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  // On load, open the panel matching ?path=landlord or ?path=seller in the URL,
+  // so each audience can be sent a direct link that opens straight to their pitch.
+  (function initFromUrl(){
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('path');
+    if (requested === 'landlord' || requested === 'seller'){
+      showPanel(requested, false);
+      document.getElementById('selector').scrollIntoView({ behavior: 'auto', block: 'start' });
+      const eyebrow = document.querySelector('.eyebrow');
+      if (eyebrow){
+        eyebrow.textContent = requested === 'landlord'
+          ? 'For property owners renting out a home'
+          : 'For sellers with a listing that isn\u2019t moving';
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
